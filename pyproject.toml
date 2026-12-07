@@ -3,10 +3,25 @@ name = "govint"
 version = "0.1.0"
 description = "Public-records OSINT: pivot across SEC, sanctions, contracts, FEC, LEI and FAA data"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "cam", email = "npcmillionaire@pm.me" }
 ]
 requires-python = ">=3.12"
+keywords = ["osint", "public-records", "sec", "edgar", "sanctions", "fec", "usaspending", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
 dependencies = [
     "httpx>=0.28.1",
     "networkx>=3.7",
@@ -16,12 +31,21 @@ dependencies = [
     "typer>=0.27.3",
 ]
 
+[project.urls]
+Homepage = "https://govint.noremacnotserp.workers.dev"
+Repository = "https://github.com/NPCmillionaire/govint"
+Issues = "https://github.com/NPCmillionaire/govint/issues"
+
 [project.scripts]
 govint = "govint.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.1,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# ship the tests in the sdist so downstream packagers can run them
+source-include = ["tests/**"]
 
 [dependency-groups]
 dev = [
