@@ -4,7 +4,7 @@ Public-records OSINT from the command line. Give it a company or person name and
 
 Website: https://govint.noremacnotserp.workers.dev
 
-![govint demo](docs/demo.gif)
+![govint demo](https://raw.githubusercontent.com/NPCmillionaire/govint/master/docs/demo.gif)
 
 ```
 govint brief "Palantir Technologies" -o palantir.md
@@ -38,7 +38,7 @@ govint brief "Palantir Technologies" -o palantir.md
 ## Setup
 
 ```
-uv tool install --editable ~/code/govint
+uv tool install govint                    # or: pipx install govint
 govint config contact you@example.com     # SEC requires a contact in the User-Agent
 govint config data_gov_key <key>          # https://api.data.gov/signup/
 govint config sam_key <key>               # optional, sam.gov > Account Details
@@ -55,6 +55,8 @@ govint status
 The FAA often blocks scripted downloads. When it does, `govint sync faa` pulls a prebuilt copy from [govint-data](https://github.com/NPCmillionaire/govint-data/releases/tag/faa), which is refreshed weekly and verified by checksum. To use a file you downloaded yourself, run `govint sync faa --file ~/Downloads/ReleasableAircraft.zip`.
 
 Settings live in `~/.config/govint/config.toml` (mode 600). Env vars override them: `GOVINT_CONTACT`, `GOVINT_DATA_GOV_KEY`, `GOVINT_SAM_KEY`, `GOVINT_LDA_KEY`, `GOVINT_COURTLISTENER_TOKEN`, `GOVINT_HOME` (data dir, default `~/.local/share/govint`).
+
+To hack on govint itself, install from a checkout instead: `uv tool install --editable ~/code/govint`.
 
 ## Commands
 

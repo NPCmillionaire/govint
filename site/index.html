@@ -161,8 +161,7 @@
   <p class="note">Needs Python and <a href="https://docs.astral.sh/uv/">uv</a>. Most sources work with no keys.</p>
   <div class="cmd">
 <pre><code><span class="c"># install</span>
-git clone https://github.com/NPCmillionaire/govint
-uv tool install --editable ./govint
+uv tool install govint                <span class="c"># or: pipx install govint</span>
 
 <span class="c"># SEC requires a contact in the User-Agent</span>
 govint config contact you@example.com
@@ -176,8 +175,7 @@ govint sync csl                       <span class="c"># sanctions, ~30 MB</span>
 govint sync faa                       <span class="c"># aircraft registry</span>
 govint sync offshore                  <span class="c"># ICIJ, ~750 MB on disk</span>
 govint status</code></pre>
-    <button class="copy" type="button" data-copy="git clone https://github.com/NPCmillionaire/govint
-uv tool install --editable ./govint
+    <button class="copy" type="button" data-copy="uv tool install govint
 govint config contact you@example.com
 govint sync csl
 govint status">copy</button>
